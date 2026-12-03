@@ -15,42 +15,196 @@
 <meta property="og:url" content="https://tecnissan.com/">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600&family=Sora:wght@300..600&display=swap" rel="stylesheet">
+<!-- Las letras viven en este mismo servidor, asi que no hay que ir a
+     Google antes de poder pintar. Se precargan las dos que salen en el
+     primer pantallazo (titulares y texto); la monoespaciada es para
+     etiquetas pequenas y puede llegar un instante despues. -->
+<link rel="preload" href="assets/tipos/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/tipos/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- La foto de portada es un fondo de CSS, asi que el navegador no se
+     entera de que existe hasta terminar de leer la hoja de estilos, y es
+     justo lo mas grande de la primera pantalla. Se precarga, cada version
+     con su media: nunca se bajan las dos. -->
+<link rel="preload" href="assets/fondo-banda.webp" as="image" media="(max-width:1000px)">
+<link rel="preload" href="assets/fondo.webp" as="image" media="(min-width:1001px)">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" type="image/png" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
+<!-- NEGOCIO:INICIO -->
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"AutoRepair",
-  "name":"Tecnissan",
-  "description":"Taller especializado en vehículos Nissan en Bogotá. Diagnóstico con escáner y presupuesto antes de empezar.",
-  "telephone":"+573112710738",
-  "address":{"@type":"PostalAddress","streetAddress":"Carrera 70G # 69B-70","addressLocality":"Bogotá","addressCountry":"CO"},
-  "areaServed":"Bogotá",
-  "image":"https://tecnissan.com/assets/taller.jpg",
-  "sameAs":["https://www.facebook.com/Tecnissan/","https://www.instagram.com/tecnissan_sas"],
-  "openingHoursSpecification":[{
-    "@type":"OpeningHoursSpecification",
-    "dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],
-    "opens":"07:30","closes":"18:00"
-  }],
-  "makesOffer":[
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Mantenimiento preventivo"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Diagnóstico especializado"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Mecánica general"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Mecánica rápida / Express"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Electricidad y electrónica automotriz"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Frenos, suspensión y dirección"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Aire acondicionado"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Latonería y pintura"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Alineación y balanceo"}}
+  "@context": "https://schema.org",
+  "@type": "AutoRepair",
+  "@id": "https://tecnissan.com/#taller",
+  "name": "Tecnissan",
+  "description": "Taller especializado en vehículos Nissan en Bogotá. Diagnóstico con escáner y presupuesto antes de empezar.",
+  "url": "https://tecnissan.com/",
+  "logo": "https://tecnissan.com/assets/logo.png",
+  "image": "https://tecnissan.com/assets/taller.jpg",
+  "telephone": "+573112710738",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Carrera 70G # 69B-70",
+    "addressLocality": "Bogotá",
+    "addressCountry": "CO"
+  },
+  "areaServed": "Bogotá",
+  "hasMap": "https://www.google.com/maps?q=Carrera%2070G%20%23%2069B-70%2C%20Bogot%C3%A1%2C%20Colombia",
+  "sameAs": [
+    "https://www.facebook.com/Tecnissan/",
+    "https://www.instagram.com/tecnissan_sas",
+    "https://share.google/HBCb4Xj500gyGIL2d"
+  ],
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "07:30",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "00:00",
+      "closes": "00:00"
+    }
+  ],
+  "makesOffer": [
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Mantenimiento preventivo"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Diagnóstico especializado"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Mecánica general"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Mecánica rápida / Express"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Electricidad y electrónica automotriz"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Frenos, suspensión y dirección"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Aire acondicionado"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Latonería y pintura"
+      }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Alineación y balanceo"
+      }
+    }
   ]
 }
 </script>
+<!-- NEGOCIO:FIN -->
+<!-- FAQ:INICIO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Usan repuestos originales?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, y cuando existe una alternativa buena y más económica te lo decimos, con el precio de las dos. La decisión es tuya."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Pierdo la garantía de fábrica si no voy al concesionario?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. La garantía se mantiene mientras los mantenimientos se hagan a tiempo y queden registrados, y nosotros te entregamos el soporte de cada uno."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto me va a costar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El diagnóstico se cobra aparte y te lo decimos antes. La reparación te la presupuestamos completa, y no empezamos hasta que digas que sí."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿De verdad tienen el escáner de Nissan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. No trabajamos a oído. Leemos el módulo, te mostramos el código y te explicamos qué significa en palabras normales."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto se demoran?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende del servicio y de lo que encontremos en el carro. Cuando lo recibimos te damos la fecha de entrega, y si algo cambia te avisamos antes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Atienden todos los Nissan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. March, Versa, Sentra, Tiida, Kicks, Qashqai, X-Trail, NP300, Frontier y los demás, nuevos y de años atrás."
+      }
+    }
+  ]
+}
+</script>
+<!-- FAQ:FIN -->
 </head>
 <body>
 <a class="salta" href="#contenido">Saltar al contenido</a>
@@ -719,6 +873,7 @@
       <a data-red="instagram">Instagram</a>
       <a data-red="google">Reseñas en Google</a>
       <a href="#preguntas">Preguntas frecuentes</a>
+      <a href="privacidad.html">Política de datos</a>
     </div>
   </div>
   <div class="pie-base">

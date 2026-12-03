@@ -15,9 +15,18 @@
 <meta property="og:url" content="https://tecnissan.com/equipo.html">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600&family=Sora:wght@300..600&display=swap" rel="stylesheet">
+<!-- Las letras viven en este mismo servidor, asi que no hay que ir a
+     Google antes de poder pintar. Se precargan las dos que salen en el
+     primer pantallazo (titulares y texto); la monoespaciada es para
+     etiquetas pequenas y puede llegar un instante despues. -->
+<link rel="preload" href="assets/tipos/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/tipos/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- La foto de portada es un fondo de CSS, asi que el navegador no se
+     entera de que existe hasta terminar de leer la hoja de estilos, y es
+     justo lo mas grande de la primera pantalla. Se precarga, cada version
+     con su media: nunca se bajan las dos. -->
+<link rel="preload" href="assets/equipo-fondo-movil.webp" as="image" media="(max-width:1000px)">
+<link rel="preload" href="assets/equipo-fondo.webp" as="image" media="(min-width:1001px)">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" type="image/png" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -88,6 +97,28 @@
 }
 </script>
 <!-- EMPLEADOS:FIN -->
+<!-- MIGAS:INICIO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Inicio",
+      "item": "https://tecnissan.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Equipo",
+      "item": "https://tecnissan.com/equipo.html"
+    }
+  ]
+}
+</script>
+<!-- MIGAS:FIN -->
 </head>
 <body>
 <a class="salta" href="#contenido">Saltar al contenido</a>
@@ -459,6 +490,7 @@
       <a data-red="instagram">Instagram</a>
       <a data-red="google">Reseñas en Google</a>
       <a href="index.html#preguntas">Preguntas frecuentes</a>
+      <a href="privacidad.html">Política de datos</a>
     </div>
   </div>
   <div class="pie-base">

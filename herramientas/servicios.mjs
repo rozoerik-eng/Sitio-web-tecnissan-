@@ -335,6 +335,7 @@ ${SERVICIOS.map(s => `      <a href="${s.slug}.html">${s.nombre}</a>`).join('\n'
       <a data-red="instagram">Instagram</a>
       <a data-red="google">Reseñas en Google</a>
       <a href="../index.html#preguntas">Preguntas frecuentes</a>
+      <a href="../privacidad.html">Política de datos</a>
     </div>
   </div>
   <div class="pie-base">
@@ -368,13 +369,18 @@ const cabecera = (titulo, meta, canonical, jsonld) => `<!doctype html>
 <meta property="og:image" content="https://tecnissan.com/assets/taller.jpg">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;600&family=Sora:wght@300..600&display=swap" rel="stylesheet">
+<!-- Las letras viven en este mismo servidor, asi que no hay que ir a
+     Google antes de poder pintar. Se precargan las dos que salen en el
+     primer pantallazo (titulares y texto); la monoespaciada es para
+     etiquetas pequenas y puede llegar un instante despues. -->
+<link rel="preload" href="../assets/tipos/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/tipos/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="icon" type="image/png" href="../assets/favicon-64.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 ${jsonld}
+<!-- MIGAS:INICIO -->
+<!-- MIGAS:FIN -->
 </head>
 <body>
 <a class="salta" href="#contenido">Saltar al contenido</a>
@@ -635,8 +641,9 @@ inicio = entreMarcas(inicio,
   '    </div>\n\n    <div style="margin-top:clamp(28px,3vw,42px)',
   tarjetasInicio + '\n');
 
-inicio = entreMarcas(inicio, '  "makesOffer":[\n', '\n  ]\n}',
-  SERVICIOS.map(s => `    {"@type":"Offer","itemOffered":{"@type":"Service","name":"${s.nombre}"}}`).join(',\n'));
+// La lista de servicios dentro de los datos estructurados del inicio ya
+// no se remienda aqui: la escribe herramientas/sitio.mjs, que genera la
+// ficha del negocio entera y lee los nombres del indice de servicios.
 
 const columnaPie = pre => SERVICIOS.map(s => `      <a href="${pre}${s.slug}.html">${s.nombre}</a>`).join('\n');
 

@@ -1,0 +1,5 @@
+# Tecnissan
+User-agent: *
+Allow: /
+
+Sitemap: https://tecnissan.com/sitemap.xml

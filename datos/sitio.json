@@ -1,0 +1,34 @@
+{
+  "_formato": {
+    "_nota": "Datos del sitio que viven en un solo lugar. Despues de cambiar algo aqui, corre: node herramientas/sitio.mjs",
+    "dominio": "El dominio definitivo, con https y SIN barra al final. De aqui salen las canonicas, las imagenes para compartir, el sitemap y el robots.",
+    "nit": "NIT de la empresa. Si queda vacio, la politica de datos no lo menciona.",
+    "correoDatos": "Correo para ejercer derechos de habeas data. Si queda vacio, se usa solo el WhatsApp.",
+    "geo": "Coordenadas del taller, tomadas de Google Maps (clic derecho sobre el punto, copiar coordenadas). Si quedan vacias, no se declaran: una coordenada equivocada es peor que ninguna.",
+    "rangoPrecios": "Rango de precios en notacion de Google: $, $$, $$$. Vacio = no se declara.",
+    "horario": "Horario en formato que entienden los buscadores. \"cerrado\" declara los dias cerrados, que Google quiere explicitos."
+  },
+  "dominio": "https://tecnissan.com",
+  "horario": {
+    "dias": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+    ],
+    "abre": "07:30",
+    "cierra": "18:00",
+    "cerrado": [
+      "Saturday",
+      "Sunday"
+    ]
+  },
+  "nit": "",
+  "correoDatos": "",
+  "geo": {
+    "lat": "",
+    "lon": ""
+  },
+  "rangoPrecios": ""
+}
