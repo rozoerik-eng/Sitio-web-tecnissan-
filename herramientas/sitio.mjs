@@ -418,11 +418,66 @@ armaPagina({
 </section>`,
 });
 
+/* ----------------------------------------- .htaccess para el hosting */
+
+/* Hostinger sirve con Apache, asi que esto es lo que configura el sitio
+   alla: un solo dominio, HTTPS siempre, la pagina de error, compresion y
+   cache. Sin esto el navegador vuelve a bajar las tipografias y las fotos
+   en cada visita. */
+const host = DOM.replace(/^https?:\/\//, "");
+writeFileSync(join(SITIO, ".htaccess"), `# Tecnissan — generado por herramientas/sitio.mjs, no editar a mano
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Un solo dominio y siempre con candado: todo a https://${host}.
+  # Las dos condiciones van en un unico salto para no encadenar redirecciones,
+  # que cuestan un viaje de ida y vuelta cada una.
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} !^${host.replace(/\./g, "\\.")}$ [NC]
+  RewriteRule ^ https://${host}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE application/xml image/svg+xml
+  # webp, woff2 y png ya vienen comprimidos: volver a comprimirlos solo gasta CPU
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  # Las letras no cambian nunca: que se queden un ano.
+  ExpiresByType font/woff2               "access plus 1 year"
+  # Las fotos cambian de vez en cuando y conservan el nombre, asi que un mes:
+  # un ano dejaria a quien ya visito viendo la version vieja.
+  ExpiresByType image/webp               "access plus 1 month"
+  ExpiresByType image/jpeg               "access plus 1 month"
+  ExpiresByType image/png                "access plus 1 month"
+  # Estilos y guion cambian mas seguido.
+  ExpiresByType text/css                 "access plus 7 days"
+  ExpiresByType application/javascript   "access plus 7 days"
+  # El html siempre fresco, para que un cambio de texto se vea de una.
+  ExpiresByType text/html                "access plus 0 seconds"
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "\\.(woff2)$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+</IfModule>
+`);
+
 /* ------------------------------------------------------------ avisos */
 
 console.log(`dominio: ${DOM}`);
 console.log(`paginas: ${paginas.length} (${tocadas} con el dominio actualizado)`);
-console.log(`sitemap.xml y robots.txt escritos`);
+console.log(`sitemap.xml, robots.txt y .htaccess escritos`);
 console.log(`ficha del negocio + ${preguntas.length} preguntas en el inicio, migas en ${conMigas} paginas`);
 for (const [campo, aviso] of [
   ["nit", "el NIT no esta puesto: la politica de datos no lo menciona"],
