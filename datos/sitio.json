@@ -6,6 +6,7 @@
     "correoDatos": "Correo para ejercer derechos de habeas data. Si queda vacio, se usa solo el WhatsApp.",
     "geo": "Coordenadas del taller, tomadas de Google Maps (clic derecho sobre el punto, copiar coordenadas). Si quedan vacias, no se declaran: una coordenada equivocada es peor que ninguna.",
     "rangoPrecios": "Rango de precios en notacion de Google: $, $$, $$$. Vacio = no se declara.",
+    "_omitidoAdrede": "Campos que se dejan vacios a proposito. El generador no vuelve a avisar por ellos.",
     "horario": "Horario en formato que entienden los buscadores. \"cerrado\" declara los dias cerrados, que Google quiere explicitos."
   },
   "dominio": "https://tecnissan.com",
@@ -24,11 +25,14 @@
       "Sunday"
     ]
   },
-  "nit": "",
-  "correoDatos": "",
+  "nit": "900790023-2",
+  "correoDatos": "tecnissanbogota@gmail.com",
   "geo": {
-    "lat": "",
-    "lon": ""
+    "lat": "4.683646",
+    "lon": "-74.094435"
   },
-  "rangoPrecios": ""
+  "rangoPrecios": "",
+  "_omitidoAdrede": [
+    "rangoPrecios"
+  ]
 }

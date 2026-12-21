@@ -479,9 +479,18 @@ console.log(`dominio: ${DOM}`);
 console.log(`paginas: ${paginas.length} (${tocadas} con el dominio actualizado)`);
 console.log(`sitemap.xml, robots.txt y .htaccess escritos`);
 console.log(`ficha del negocio + ${preguntas.length} preguntas en el inicio, migas en ${conMigas} paginas`);
+/* Un campo vacio puede ser un olvido o una decision. Los que estan en
+   "_omitidoAdrede" se reportan como decision y no como falta, para que los
+   avisos que quedan sigan significando algo. */
+const adrede = new Set(datos._omitidoAdrede || []);
 for (const [campo, aviso] of [
   ["nit", "el NIT no esta puesto: la politica de datos no lo menciona"],
   ["correoDatos", "sin correo de habeas data: solo se ofrece el WhatsApp"],
   ["rangoPrecios", "sin rango de precios: no se declara en los datos estructurados"],
-]) if (!datos[campo]) console.log(`  ! ${aviso}`);
-if (!datos.geo?.lat || !datos.geo?.lon) console.log("  ! sin coordenadas: no se declara la ubicacion exacta");
+  ["geo", "sin coordenadas: no se declara la ubicacion exacta"],
+]) {
+  const puesto = campo === "geo" ? Boolean(datos.geo?.lat && datos.geo?.lon) : Boolean(datos[campo]);
+  if (puesto) continue;
+  if (adrede.has(campo)) console.log(`  - ${campo}: vacio a proposito`);
+  else console.log(`  ! ${aviso}`);
+}
