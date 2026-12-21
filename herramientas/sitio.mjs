@@ -261,6 +261,14 @@ const nav = trozo("nav").replace(' aria-current="page"', "");
 const pie = trozo("footer");
 const flotante = equipo.slice(equipo.indexOf('<a class="wa-flota"'), equipo.indexOf("</a>", equipo.indexOf('<a class="wa-flota"')) + 4);
 
+/* El parrafo de cookies tiene que seguir a la realidad: en el momento en
+   que se configura GA4 la frase "no instala cookies de seguimiento" se
+   vuelve falsa, y una politica de datos que miente es peor que no tenerla.
+   Por eso el texto se arma segun haya o no analitica configurada. */
+const parrafoCookies = datos.ga4
+  ? 'Este sitio no instala cookies de publicidad. Sí usa Google Analytics para saber, de forma anónima y agregada, cuánta gente nos visita, desde qué ciudad y qué partes de la página le interesan, que es lo que nos permite mejorarla. Google Analytics deja cookies propias en tu navegador con ese fin. Nunca le enviamos tu nombre, tu teléfono ni el texto de tu mensaje: eso se queda entre tú y nosotros en WhatsApp. El mapa de la página de contacto lo sirve Google Maps, que puede dejar sus propias cookies cuando lo cargas.'
+  : 'Este sitio no instala cookies de publicidad ni de seguimiento. El mapa de la página de contacto lo sirve Google Maps, que puede dejar sus propias cookies cuando lo cargas.';
+
 const armaPagina = ({ archivo, titulo, meta, cuerpo, indexable = true }) => {
   const html = `<!doctype html>
 <html lang="es">
@@ -277,6 +285,8 @@ ${indexable ? `<link rel="canonical" href="${DOM}/${archivo}">` : '<meta name="r
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" type="image/png" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<!-- MEDICION:INICIO -->
+<!-- MEDICION:FIN -->
 </head>
 <body>
 <a class="salta" href="#contenido">Saltar al contenido</a>
@@ -393,7 +403,7 @@ armaPagina({
       <p class="plomo" data-anim style="margin-top:14px">Mientras seas cliente y después por el tiempo que exijan las normas contables y de garantía. Pasado eso, se eliminan.</p>
 
       <h3 data-anim style="margin-top:clamp(28px,3.2vw,42px)">Cookies y medición</h3>
-      <p class="plomo" data-anim style="margin-top:14px">Este sitio no instala cookies de publicidad ni de seguimiento. El mapa de la página de contacto lo sirve Google Maps, que puede dejar sus propias cookies cuando lo cargas.</p>
+      <p class="plomo" data-anim style="margin-top:14px">${parrafoCookies}</p>
 
       <h3 data-anim style="margin-top:clamp(28px,3.2vw,42px)">Cambios</h3>
       <p class="plomo" data-anim style="margin-top:14px">Si esta política cambia, la versión nueva queda publicada en esta misma página.</p>
@@ -417,6 +427,37 @@ armaPagina({
   </div>
 </section>`,
 });
+
+/* ------------------------------------------------ codigo de medicion */
+
+/* El fragmento de GA4 solo se emite si hay un ID configurado. Sin ID no
+   se escribe nada: mas vale un sitio sin analitica que un sitio con una
+   etiqueta rota pidiendole datos a una propiedad que no existe.
+   Tambien hace el camino de vuelta: si se borra el ID, el codigo
+   desaparece de las 14 paginas con solo volver a correr esto. */
+const medicion = datos.ga4
+  ? `
+<!-- Google Analytics 4 -->
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtag/js?id=${datos.ga4}"><\/script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${datos.ga4}');
+<\/script>
+`
+  : "\n";
+
+let conMedicion = 0;
+for (const { ruta } of [...paginas, { ruta: join(SITIO, "404.html") }]) {
+  let s = readFileSync(ruta, "utf8");
+  if (!s.includes("<!-- MEDICION:INICIO -->")) continue;
+  const antes = s;
+  s = entreMarcas(s, "MEDICION", medicion, ruta);
+  if (s !== antes) writeFileSync(ruta, s);
+  if (datos.ga4) conMedicion++;
+}
 
 /* ----------------------------------------- .htaccess para el hosting */
 
@@ -479,6 +520,9 @@ console.log(`dominio: ${DOM}`);
 console.log(`paginas: ${paginas.length} (${tocadas} con el dominio actualizado)`);
 console.log(`sitemap.xml, robots.txt y .htaccess escritos`);
 console.log(`ficha del negocio + ${preguntas.length} preguntas en el inicio, migas en ${conMigas} paginas`);
+console.log(datos.ga4
+  ? `medicion: GA4 ${datos.ga4} en ${conMedicion} paginas`
+  : "medicion: sin ID de GA4, no se emitio codigo de analitica");
 /* Un campo vacio puede ser un olvido o una decision. Los que estan en
    "_omitidoAdrede" se reportan como decision y no como falta, para que los
    avisos que quedan sigan significando algo. */
@@ -486,6 +530,7 @@ const adrede = new Set(datos._omitidoAdrede || []);
 for (const [campo, aviso] of [
   ["nit", "el NIT no esta puesto: la politica de datos no lo menciona"],
   ["correoDatos", "sin correo de habeas data: solo se ofrece el WhatsApp"],
+  ["ga4", "sin GA4: los eventos se disparan al vacio, nadie los recibe"],
   ["rangoPrecios", "sin rango de precios: no se declara en los datos estructurados"],
   ["geo", "sin coordenadas: no se declara la ubicacion exacta"],
 ]) {

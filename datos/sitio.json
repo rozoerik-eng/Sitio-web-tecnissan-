@@ -5,6 +5,7 @@
     "nit": "NIT de la empresa. Si queda vacio, la politica de datos no lo menciona.",
     "correoDatos": "Correo para ejercer derechos de habeas data. Si queda vacio, se usa solo el WhatsApp.",
     "geo": "Coordenadas del taller, tomadas de Google Maps (clic derecho sobre el punto, copiar coordenadas). Si quedan vacias, no se declaran: una coordenada equivocada es peor que ninguna.",
+    "ga4": "ID de medicion de Google Analytics 4, con la forma G-XXXXXXXXXX. Vacio = no se emite ningun codigo de analitica. Se saca de GA4 > Administrar > Flujos de datos > el flujo del sitio.",
     "rangoPrecios": "Rango de precios en notacion de Google: $, $$, $$$. Vacio = no se declara.",
     "_omitidoAdrede": "Campos que se dejan vacios a proposito. El generador no vuelve a avisar por ellos.",
     "horario": "Horario en formato que entienden los buscadores. \"cerrado\" declara los dias cerrados, que Google quiere explicitos."
@@ -25,6 +26,7 @@
       "Sunday"
     ]
   },
+  "ga4": "",
   "nit": "900790023-2",
   "correoDatos": "tecnissanbogota@gmail.com",
   "geo": {

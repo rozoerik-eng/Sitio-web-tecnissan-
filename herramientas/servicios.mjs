@@ -379,6 +379,8 @@ const cabecera = (titulo, meta, canonical, jsonld) => `<!doctype html>
 <link rel="icon" type="image/png" href="../assets/favicon-64.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 ${jsonld}
+<!-- MEDICION:INICIO -->
+<!-- MEDICION:FIN -->
 <!-- MIGAS:INICIO -->
 <!-- MIGAS:FIN -->
 </head>

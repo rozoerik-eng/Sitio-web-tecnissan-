@@ -47,6 +47,77 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const waUrl = msg => `https://wa.me/${TECNISSAN.wa}?text=${encodeURIComponent(msg)}`;
 
+/* -------------------- medicion --------------------
+   Un solo sitio por donde salen todos los eventos. Si GA4 todavia no
+   esta configurado, o si un bloqueador lo tumba, medir() no hace
+   absolutamente nada y la pagina sigue funcionando igual: ningun boton
+   del sitio depende de que la medicion responda.
+
+   REGLA QUE NO SE ROMPE: por aqui no viaja ningun dato personal. Ni el
+   nombre que el cliente escribe en el formulario, ni su carro, ni el
+   texto de su mensaje. Solo que algo paso y donde paso. Lo que la
+   persona escribe va a WhatsApp, que es con quien quiso hablar, y a
+   ningun otro lado. */
+const medir = (nombre, datos = {}) => {
+  if (typeof gtag !== "function") return;
+  try { gtag("event", nombre, datos); } catch (_) { /* medir jamas rompe la pagina */ }
+};
+
+/* En que parte de la pagina esta el elemento. Se deduce de la
+   estructura que ya existe, para no etiquetar a mano los 94 enlaces de
+   WhatsApp del sitio, y para que los que se agreguen manana queden
+   medidos solos. Un data-donde en el HTML gana sobre esta deduccion. */
+const dondeEsta = (el) => {
+  if (el.dataset.donde) return el.dataset.donde;
+  if (el.closest(".wa-flota")) return "boton-flotante";
+  if (el.closest(".nav")) return "menu";
+  if (el.closest("footer")) return "pie";
+  if (el.classList.contains("modelo")) return "modelo";
+  if (el.id === "sintomaWa") return "diagnostico";
+  if (el.closest(".aparte")) return "barra-lateral";
+  if (el.closest(".hero")) return "portada";
+  const sec = el.closest("section[id]");
+  return sec ? sec.id : "cuerpo";
+};
+
+/* Que pagina es, deducido de la ruta para no tocar el HTML. */
+const PAGINA = (() => {
+  const r = location.pathname.replace(/index\.html$/, "").replace(/\.html$/, "");
+  if (/\/servicios\/[^/]+$/.test(r)) return `servicio:${r.split("/").pop()}`;
+  if (/\/servicios\/?$/.test(r)) return "lista-servicios";
+  if (/\/$/.test(r)) return "inicio";
+  return r.split("/").pop() || "inicio";
+})();
+
+/* Clics que valen la pena. Delegados en el documento para que tambien
+   cuenten los enlaces creados despues de cargar. */
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a");
+  if (!a) return;
+
+  /* No basta con mirar data-wa: el boton del diagnostico recibe su href
+     ya armado y nunca lleva ese atributo. Se mira tambien el destino, que
+     es lo que de verdad define un clic a WhatsApp. */
+  const esWa = a.hasAttribute("data-wa") || (a.getAttribute("href") || "").startsWith("https://wa.me/");
+  if (esWa) {
+    // En las tarjetas de modelo el <span> ya trae el nombre limpio.
+    const detalle = a.classList.contains("modelo")
+      ? (a.querySelector("span")?.textContent.trim() || "")
+      : (a.dataset.detalle || "");
+    const evento = { seccion: dondeEsta(a), pagina: PAGINA };
+    if (detalle) evento.detalle = detalle;   // un parametro vacio solo ensucia los informes
+    medir("whatsapp_click", evento);
+    return;
+  }
+  if (a.hasAttribute("data-mapa-link")) {
+    medir("mapa_click", { seccion: dondeEsta(a), pagina: PAGINA });
+    return;
+  }
+  if (a.hasAttribute("data-red")) {
+    medir("red_social_click", { detalle: a.dataset.red, pagina: PAGINA });
+  }
+}, { passive: true });
+
 /* -------------------- enlaces de WhatsApp y redes -------------------- */
 $$("[data-wa]").forEach(el => {
   el.setAttribute("href", waUrl(el.dataset.wa));
@@ -210,6 +281,7 @@ const SINTOMAS = [
       if (!reduce) cuerpo.classList.add("fundido");
       boton.href = waUrl(s.wa);
       acciones.hidden = false;
+      medir("diagnostico_sintoma", { detalle: s.t, pagina: PAGINA });
     });
     lista.appendChild(b);
   });
@@ -228,6 +300,12 @@ const SINTOMAS = [
       `Hola Tecnissan, soy ${f.nombre.value.trim()}.\n` +
       `Mi carro es un ${f.carro.value.trim()}.${servicio}\n` +
       `${f.mensaje.value.trim()}`;
+    // Solo se mide el servicio elegido de la lista. El nombre, el carro y
+    // el mensaje del cliente se quedan en WhatsApp, no en la analitica.
+    medir("formulario_enviado", {
+      detalle: (f.servicio && f.servicio.value) || "sin especificar",
+      pagina: PAGINA
+    });
     window.open(waUrl(msg), "_blank", "noopener");
   });
 })();
@@ -257,6 +335,8 @@ const SINTOMAS = [
       abridor = b;
       ficha.showModal();
       raiz.classList.add("ficha-abierta");
+      // El id es "ficha-nombre-apellido": sirve tal cual como etiqueta.
+      medir("ficha_equipo", { detalle: ficha.id.replace(/^ficha-/, ""), pagina: PAGINA });
     });
   });
 
