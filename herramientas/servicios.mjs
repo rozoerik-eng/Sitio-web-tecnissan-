@@ -366,7 +366,10 @@ const cabecera = (titulo, meta, canonical, jsonld) => `<!doctype html>
 <meta property="og:type" content="website">
 <meta property="og:title" content="${titulo} | Tecnissan">
 <meta property="og:description" content="${meta}">
-<meta property="og:image" content="https://tecnissan.com/assets/taller.jpg">
+<meta property="og:image" content="https://tecnissan.com/assets/inicio-compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="629">
+<meta property="og:image:alt" content="El taller de Tecnissan lleno de vehículos Nissan en mantenimiento.">
 <meta name="twitter:card" content="summary_large_image">
 
 <!-- Las letras viven en este mismo servidor, asi que no hay que ir a
