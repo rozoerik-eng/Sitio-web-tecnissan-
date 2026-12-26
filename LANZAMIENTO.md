@@ -4,29 +4,27 @@ Estado al 24 de diciembre de 2026. Marca lo que vayas cerrando.
 
 ---
 
-## A. Poner el sitio en línea
+## A. Poner el sitio en línea — HECHO (26 dic 2026)
 
-- [ ] **Subir los archivos.** Descomprimir el ZIP dentro de `public_html`.
-      Alternativa mejor a mediano plazo: despliegue automático desde Git en
-      hPanel, así cada cambio que yo haga sube solo. Dime si lo montamos.
-- [ ] **Esperar el DNS y el SSL.** Comprado el dominio en Hostinger, apunta
-      solo. El certificado sale en minutos; si al principio avisa "sitio no
-      seguro", es normal, no toques nada todavía.
-- [ ] **Comprobar que el `.htaccess` hizo efecto.** Hostinger corre LiteSpeed,
-      no Apache, y aunque lee el `.htaccess`, no es seguro que aplique los
-      bloques de compresión y caché. Esto no lo puedo verificar desde aquí.
-      Con el sitio arriba, en Chrome: F12 → Red → recargar → clic en
-      `style.css` y mirar que la respuesta traiga `content-encoding: gzip` (o
-      `br`) y un `cache-control`. Si no aparecen, se activan desde hPanel y
-      me avisas.
-- [ ] **Probar a mano**, ya con el dominio real:
-      - `http://tecnissan.com` redirige a `https://`
-      - `www.tecnissan.com` redirige a `tecnissan.com`
-      - una URL inventada muestra el 404 bonito, no el de Hostinger
-      - el mapa carga
-      - **un WhatsApp de verdad desde un celular** (es el único punto que no
-        se puede probar en simulación)
-      - compartir el enlace por WhatsApp y ver que salga la miniatura
+El sitio está publicado en https://tecnissan.com y verificado:
+
+- [x] Archivos en `public_html`, los 65, con el `.htaccess` incluido.
+      Se subieron por el conector de Hostinger, no a mano.
+- [x] DNS y SSL funcionando.
+- [x] El HTML servido es idéntico byte por byte al del repositorio.
+- [x] **El `.htaccess` sí hace efecto en LiteSpeed**, que era la duda:
+      compresión Brotli activa, caché de 7 días en el CSS, HTML siempre
+      fresco, `X-Content-Type-Options` y `Referrer-Policy` puestas.
+- [x] `www.tecnissan.com` redirige a `tecnissan.com` con un 301.
+- [x] Una URL inventada da el 404 propio, no el de Hostinger.
+- [ ] **Probar un WhatsApp de verdad desde un celular.** Es lo único que
+      no se puede comprobar en automático, y conviene hacerlo hoy.
+- [ ] Compartir el enlace por WhatsApp y ver que salga la miniatura.
+
+Nota: Hostinger tiene una protección anti-bots en su CDN que responde
+con un "Checking your browser" a navegadores automatizados. No afecta a
+visitantes reales. Si Search Console llegara a reportar problemas para
+rastrear el sitio, es el primer sitio donde mirar.
 
 ## B. Que Google lo encuentre
 
