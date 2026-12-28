@@ -44,8 +44,18 @@ rastrear el sitio, es el primer sitio donde mirar.
       - categoría principal: Taller de reparación de automóviles
       - horario igual al declarado: lunes a viernes 7:30–18:00, fines cerrado
       - fotos reales, del taller y del equipo
-- [ ] **GA4.** Los cuatro pasos están en `MEDICION.md`. El sitio ya dispara
-      seis eventos; solo falta la cuenta que los reciba.
+- [x] **GA4 — código activo (28 dic 2026).** Propiedad `G-YC7757QCK3`.
+      El fragmento está en las 14 páginas en producción y la política de
+      datos cambió sola al párrafo que menciona Analytics.
+      **Faltan dos pasos que solo se hacen dentro de GA4:**
+      - [ ] Registrar 3 dimensiones personalizadas (`seccion`, `detalle`,
+            `pagina`), alcance Evento. Sin esto GA4 recibe los parámetros
+            pero no los muestra en ningún informe, y no se recuperan
+            hacia atrás.
+      - [ ] Marcar `whatsapp_click` como evento clave.
+      Ojo: no instalar además el contenedor de Tag Manager en el sitio.
+      Si GTM lleva otra etiqueta de GA4, las visitas se contarían dos
+      veces. Hoy no pasa porque las páginas no cargan GTM.
 - [ ] **Enlazar GA4 con Search Console** (en GA4, Administrar → Vínculos).
 
 ## C. Correo
