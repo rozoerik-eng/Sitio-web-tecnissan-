@@ -28,9 +28,14 @@ rastrear el sitio, es el primer sitio donde mirar.
 
 ## B. Que Google lo encuentre
 
-- [ ] **Search Console.** Verificar `tecnissan.com` con un registro TXT en el
-      DNS de Hostinger, y enviar `https://tecnissan.com/sitemap.xml`. Sin
-      esto no hay forma de saber qué busca la gente antes de entrar.
+- [x] **Search Console — HECHO (28 dic 2026).** Verificado como propiedad
+      de dominio (`sc-domain:tecnissan.com`) con un registro TXT en el DNS.
+      Sitemap enviado y aceptado: 13 páginas descubiertas.
+      Nota para la próxima vez: en una propiedad de dominio el sitemap se
+      envía con la URL completa (`https://tecnissan.com/sitemap.xml`); la
+      ruta suelta (`sitemap.xml`) solo vale en propiedades de prefijo de URL.
+      Nota 2: el dominio está en la cuenta de Hostinger del cliente, no en
+      la nuestra. El DNS se toca entrando como colaborador.
 - [ ] **Perfil de Google Business.** Para un taller de barrio esto trae más
       clientes que la página. Lo importante:
       - nombre, dirección y teléfono **idénticos carácter por carácter** a los
