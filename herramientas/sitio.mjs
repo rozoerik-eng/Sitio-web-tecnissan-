@@ -435,6 +435,16 @@ armaPagina({
    etiqueta rota pidiendole datos a una propiedad que no existe.
    Tambien hace el camino de vuelta: si se borra el ID, el codigo
    desaparece de las 14 paginas con solo volver a correr esto. */
+/* El ID de GA4 se parece mucho al de Tag Manager (GTM-XXXXXXX) y al de
+   Ads (AW-...), y pegar el equivocado deja el sitio con una etiqueta que
+   no mide nada y nadie lo nota. Mejor que el generador se niegue. */
+if (datos.ga4 && !/^G-[A-Z0-9]{6,12}$/.test(datos.ga4)) {
+  console.error(`El ga4 de datos/sitio.json no tiene forma de ID de medicion: "${datos.ga4}"`);
+  console.error('Se espera G-XXXXXXXXXX. GTM-... es Tag Manager y AW-... es Google Ads;');
+  console.error('el de Analytics esta en Administrar > Flujos de datos > el flujo web.');
+  process.exit(1);
+}
+
 const medicion = datos.ga4
   ? `
 <!-- Google Analytics 4 -->
