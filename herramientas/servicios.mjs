@@ -379,7 +379,7 @@ const cabecera = (titulo, meta, canonical, jsonld) => `<!doctype html>
 <link rel="preload" href="../assets/tipos/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/tipos/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css">
-<link rel="icon" type="image/png" href="../assets/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 ${jsonld}
 <!-- MEDICION:INICIO -->
